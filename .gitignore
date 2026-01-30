@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+env/
+venv/
+.data_pipeline/
+data_pipeline/
+*.venv/
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+
+# Databases & data
+*.db
+*.sqlite
+*.sqlite3
+data/raw/
+data/processed/
+
+# Logs
+*.log
