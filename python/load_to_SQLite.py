@@ -2,15 +2,13 @@ import sqlite3
 import pandas as pd
 from pathlib import Path
 
-# =========================
+
 # PATHS
-# =========================
 DB_PATH = Path("sql/sales.db")
 CSV_PATH = Path("data/processed/clean_subset_A.csv")
 
-# =========================
+
 # LOAD CSV
-# =========================
 df = pd.read_csv(CSV_PATH)
 
 # Kleine cleanup (veilig)
@@ -18,9 +16,8 @@ df["weekday"] = df["weekday"].str.strip()
 
 conn = sqlite3.connect(DB_PATH)
 
-# =========================
+
 # DIM DATE
-# =========================
 dim_date = df[[
     "order_date",
     "year",
@@ -38,9 +35,8 @@ dim_date.to_sql(
     index=False
 )
 
-# =========================
+
 # DIM PRODUCT
-# =========================
 dim_product = df[[
     "product",
     "category"
@@ -55,9 +51,8 @@ dim_product.to_sql(
     index=False
 )
 
-# =========================
+
 # DIM CUSTOMER
-# =========================
 dim_customer = df[[
     "customer_id",
     "customer_type"
@@ -73,9 +68,8 @@ dim_customer.to_sql(
     index=False
 )
 
-# =========================
+
 # DIM REGION
-# =========================
 dim_region = df[["region"]].drop_duplicates().reset_index(drop=True)
 dim_region["region_id"] = dim_region.index + 1
 
@@ -86,9 +80,8 @@ dim_region.to_sql(
     index=False
 )
 
-# =========================
+
 # BUILD FACT TABLE
-# =========================
 fact = df.merge(
     dim_date,
     on=["order_date", "year", "month", "month_name", "weekday"]
@@ -111,9 +104,8 @@ fact = fact.merge(
     on="region"
 )
 
-# =========================
+
 # FINAL FACT SELECTION
-# =========================
 fact_sales = fact[[
     "order_id",
     "date_id",
