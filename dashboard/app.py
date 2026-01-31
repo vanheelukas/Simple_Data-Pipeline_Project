@@ -4,18 +4,14 @@ import sqlite3
 from pathlib import Path
 import plotly.express as px
 
-# =========================
-# PAGE CONFIG
-# =========================
+# CONFIG
 st.set_page_config(
     page_title="Sales Analytics Dashboard",
     page_icon="📊",
     layout="wide"
 )
 
-# =========================
 # DATABASE CONNECTION
-# =========================
 DB_PATH = Path("sql/sales.db")
 
 @st.cache_data
@@ -53,9 +49,7 @@ def load_data():
 
 df = load_data()
 
-# =========================
 # SIDEBAR FILTERS
-# =========================
 st.sidebar.header("🔍 Filters")
 
 year_filter = st.sidebar.multiselect(
@@ -89,15 +83,12 @@ df_filtered = df[
     (df["customer_type"].isin(customer_type_filter))
 ]
 
-# =========================
 # TITLE
-# =========================
 st.title("📊 Sales Analytics Dashboard")
 st.markdown("End-to-end analytics pipeline using **Python, SQL & Streamlit**")
 
-# =========================
+
 # KPI METRICS
-# =========================
 total_revenue = df_filtered["total_price"].sum()
 total_orders = df_filtered["order_id"].nunique()
 total_quantity = df_filtered["quantity"].sum()
@@ -112,9 +103,8 @@ col4.metric("📊 Avg Order Value", f"€{avg_order_value:,.2f}")
 
 st.divider()
 
-# =========================
+
 # REVENUE OVER TIME
-# =========================
 revenue_time = (
     df_filtered
     .groupby(["year", "month", "month_name"], as_index=False)
@@ -133,9 +123,8 @@ fig_time = px.line(
 
 st.plotly_chart(fig_time, use_container_width=True)
 
-# =========================
+
 # REVENUE BY REGION
-# =========================
 col_left, col_right = st.columns(2)
 
 with col_left:
@@ -172,9 +161,8 @@ with col_right:
 
     st.plotly_chart(fig_category, use_container_width=True)
 
-# =========================
+
 # TOP PRODUCTS
-# =========================
 st.subheader("🏆 Top 10 Products")
 
 top_products = (
@@ -195,9 +183,8 @@ fig_products = px.bar(
 
 st.plotly_chart(fig_products, use_container_width=True)
 
-# =========================
+
 # CUSTOMER TYPE ANALYSIS
-# =========================
 st.subheader("👥 Customer Type Analysis")
 
 cust_type = (
@@ -218,9 +205,8 @@ fig_customer = px.bar(
 
 st.plotly_chart(fig_customer, use_container_width=True)
 
-# =========================
+
 # RAW DATA VIEW
-# =========================
 with st.expander("📄 View Raw Data"):
     st.dataframe(df_filtered, use_container_width=True)
 
